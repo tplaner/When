@@ -520,7 +520,7 @@ class When extends DateTime
         return true;
     }
 
-    // Get occurrences between two DateTimes, exclusive. Does not modify $this.
+    // Get occurrences between two DateTimes, including matching endpoints. Does not modify $this.
     public function getOccurrencesBetween($startDate, $endDate, $limit = NULL)
     {
 
@@ -769,7 +769,7 @@ class When extends DateTime
             }
         }
 
-        while ($dateLooper < $this->until && count($this->occurrences) < $this->count)
+        while ($dateLooper <= $this->until && count($this->occurrences) < $this->count)
         {
             $occurrences = [];
 

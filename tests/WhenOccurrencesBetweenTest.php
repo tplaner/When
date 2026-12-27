@@ -6,6 +6,20 @@ use When\When;
 class WhenOccurrencesBetweenTest extends TestCase
 {
 
+    function testDailyOccurrencesIncludeExactEndDate() {
+        $r = new When();
+        $r->startDate(new DateTime("20220902"))
+          ->freq("daily");
+
+        $this->assertEquals([
+            new DateTime("20220903"),
+            new DateTime("20220904"),
+            new DateTime("20220905"),
+            new DateTime("20220906"),
+            new DateTime("20220907"),
+        ], $r->getOccurrencesBetween(new DateTime("20220903"), new DateTime("20220907")));
+    }
+
     /* Get slices of an unbounded weekly recurrence */
     function testGetWeeklyOccurrencesBetweenEarlySlice() {
         $results = array();
